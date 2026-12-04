@@ -1,0 +1,7 @@
+site_name: 'goobjectscale'
+site_description: 'goobjectscale Documentation.'
+docs_dir: docs
+plugins:
+  - techdocs-core
+theme:
+  name: material

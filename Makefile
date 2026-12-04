@@ -30,12 +30,9 @@ codegen: clean	##regenerate files
 ##                              TESTING                               ##
 ########################################################################
 
-.PHONY: test
-test: unit-test	##run unit tests
-
 .PHONY: unit-test
 unit-test:	##run tests
-	( go clean -cache; CGO_ENABLED=0 go test -v -coverprofile=c.out ./...)
+	@bash -c 'eval "$$(cd ../.. && tools/get-project-ci-params.sh goobjectscale)"; GITHUB_OUTPUT=/dev/null ../../.github/actions/go-code-tester/entrypoint.sh "$$CODE_COVERAGE_TARGET" "." "$$SKIP_LIST" "true" "$$SKIP_TEST" "$$RUN_TEST" "$$EXCLUDE_DIRECTORIES"'
 
 .PHONY: unit-test-race
 unit-test-race:	##run unit tests with race condition reporting
